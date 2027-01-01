@@ -7,7 +7,7 @@ from imblearn.over_sampling import RandomOverSampler
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder, MinMaxScaler
 from sklearn.feature_selection import SelectKBest, chi2
-from tqdm.notebook import tqdm
+
 from sklearn import metrics
 from sklearn.svm import SVC
 from xgboost import XGBClassifier
@@ -93,10 +93,10 @@ for i in range(len(models)):
 	print(f'{models[i]} : ')
 
 	train_preds = models[i].predict_proba(X)[:, 1]
-	print('Training Accuracy : ', ras(Y, train_preds))
+	print('Training ROC AUC : ', ras(Y, train_preds))
 
 	val_preds = models[i].predict_proba(X_val)[:, 1]
-	print('Validation Accuracy : ', ras(Y_val, val_preds))
+	print('Validation ROC AUC : ', ras(Y_val, val_preds))
 	print()
 
 from sklearn.metrics import ConfusionMatrixDisplay
